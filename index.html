@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SonicSort | Audio Visual Sorting Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-atmosphere">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="app-container">
+        <header>
+            <h1>SonicSort</h1>
+            <p>Visualizing the rhythm of order</p>
+            <div class="stats-fixed glass">
+                <div class="stat-item">
+                    <span class="label">Time</span>
+                    <span id="timeElapsed" class="value">0.0s</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Swaps</span>
+                    <span id="swapCount" class="value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Comparisons</span>
+                    <span id="comparisonCount" class="value">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="canvas-wrapper">
+                <canvas id="sortCanvas"></canvas>
+            </div>
+        </main>
+
+        <section class="controls glass">
+            <div class="control-row">
+                <select id="algoSelect" class="dropdown">
+                    <option value="gnome">Swap-and-Restart (Gnome)</option>
+                    <option value="bubble">Bubble Sort</option>
+                    <option value="selection">Selection Sort</option>
+                    <option value="insertion">Insertion Sort</option>
+                    <option value="quick">Quick Sort</option>
+                    <option value="merge">Merge Sort</option>
+                    <option value="shell" selected>Shell Sort</option>
+                    <option value="heap">Heap Sort</option>
+                    <option value="cocktail">Cocktail Shaker Sort</option>
+                    <option value="comb">Comb Sort</option>
+                    <option value="cycle">Cycle Sort</option>
+                </select>
+                <div class="action-buttons">
+                    <button id="startBtn" class="btn primary sm">Sort</button>
+                    <button id="resetBtn" class="btn secondary sm">Reset</button>
+                    <div class="audio-toggle">
+                        <label class="switch">
+                            <input type="checkbox" id="audioToggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                        <span class="mute-label">Audio</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Bars</label>
+                <div class="radio-dial" id="barDial">
+                    <input type="radio" name="bars" value="10" id="bars10"><label for="bars10">10</label>
+                    <input type="radio" name="bars" value="25" id="bars25"><label for="bars25">25</label>
+                    <input type="radio" name="bars" value="50" id="bars50" checked><label for="bars50">50</label>
+                    <input type="radio" name="bars" value="100" id="bars100"><label for="bars100">100</label>
+                    <input type="radio" name="bars" value="200" id="bars200"><label for="bars200">200</label>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Speed</label>
+                <div class="radio-dial" id="speedDial">
+                    <input type="radio" name="speed" value="20" id="slow"><label for="slow">Slow</label>
+                    <input type="radio" name="speed" value="50" id="med"><label for="med">Med</label>
+                    <input type="radio" name="speed" value="85" id="fast"><label for="fast">Fast</label>
+                    <input type="radio" name="speed" value="98" id="sonic" checked><label for="sonic">Sonic</label>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
